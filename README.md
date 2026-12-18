@@ -35,7 +35,7 @@ Dressed in midnight black, acid lime and hot pink, with a graffiti cash-flow log
 | Bring another CSV | Bring in another statement. Review overlapping transactions before adding the new ones. |
 | Date filters | Pick your period and see what went down. |
 | Sortable table | Click Date, Description, Category or Amount to change the order. |
-| Light and dark mode | Pick your look with the Theme control. The browser remembers your choice. |
+| Light and dark mode | Light mode by default. Pick your look with the Theme control and the browser remembers your choice. |
 
 Use exclusion rules for internal transfers or credit-card repayments when you have imported the underlying purchases. Nobody needs to pay the same bill twice in the chart.
 

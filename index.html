@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-AU">
+<html lang="en-AU" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -313,7 +313,7 @@ td:first-child { white-space: nowrap }
     <nav class="actions header-tools" aria-label="Project links and appearance">
       <a href="https://github.com/evlPanda/WhereDaFuq" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       <a id="offlineCopy" href="index.html" download="WhereDaFuq.html">Get offline copy ↓</a>
-      <label>Theme <select id="themeChoice"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+      <label>Theme <select id="themeChoice"><option value="dark">Dark</option><option value="light" selected>Light</option></select></label>
     </nav>
   </div>
 </header>
@@ -1823,14 +1823,14 @@ $('rulesFile').addEventListener('change',async () => {
   } catch (error) { $('ruleStatus').textContent = 'Those rules didn’t make it in. ' + error.message; }
 });
 function applyTheme(value) {
-  const theme = value === 'light' ? 'light' : 'dark';
+  const theme = value === 'dark' ? 'dark' : 'light';
   document.documentElement.dataset.theme = theme;
   $('themeChoice').value = theme;
   drawChart();
 }
 
-let initialTheme = 'dark';
-try { initialTheme = localStorage.getItem(THEME_STORAGE) || 'dark'; } catch {}
+let initialTheme = 'light';
+try { initialTheme = localStorage.getItem(THEME_STORAGE) || 'light'; } catch {}
 applyTheme(initialTheme);
 $('themeChoice').addEventListener('change',() => {
   applyTheme($('themeChoice').value);
