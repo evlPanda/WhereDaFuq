@@ -1,0 +1,8 @@
+# Personal transaction data and project/rule exports
+*.csv
+*.tsv
+*.txt
+*.json
+
+# macOS
+.DS_Store
