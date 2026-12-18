@@ -19,7 +19,7 @@ Dressed in midnight black, acid lime and hot pink, with a graffiti cash-flow log
 
 **[Get straight into WhereDaFuq](https://evlpanda.github.io/WhereDaFuq/)** — live on GitHub Pages.
 
-1. Open the live app or download this repo and open `index.html` in your browser. That's the whole install.
+1. Open the live app, hit **Get offline copy**, or download this repo and open `index.html` in your browser. That's the whole install.
 2. Hit **Run the demo** for a warm-up, or **Drop a bank CSV** to bring your own receipts.
 3. Check the CSV columns. Pick the date, description and amount fields, or separate debit and credit columns.
 4. Watch the cash flow. Click any category to see its merchants and transactions.
@@ -35,6 +35,7 @@ Dressed in midnight black, acid lime and hot pink, with a graffiti cash-flow log
 | Bring another CSV | Bring in another statement. Review overlapping transactions before adding the new ones. |
 | Date filters | Pick your period and see what went down. |
 | Sortable table | Click Date, Description, Category or Amount to change the order. |
+| Light and dark mode | Pick your look with the Theme control. The browser remembers your choice. |
 
 Use exclusion rules for internal transfers or credit-card repayments when you have imported the underlying purchases. Nobody needs to pay the same bill twice in the chart.
 

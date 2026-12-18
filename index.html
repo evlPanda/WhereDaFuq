@@ -20,14 +20,79 @@
   --pink-text: #ff85ba;
   --display: Impact, "Arial Black", "Helvetica Neue", system-ui, sans-serif;
   font: 16px/1.5 system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --lime-fill: #d5ff3f;
+  --lime-hover: #edff93;
+  --glow-green: #272d1b50;
+  --glow-pink: #44203630;
+  --masthead-border: #4b4f4b;
+  --masthead-stripe: #191b2360;
+  --masthead-dot: #b4b7c11b;
+  --tagline: #d6d6d1;
+  --control-border: #555963;
+  --placeholder: #a3a6b0;
+  --control-hover: #343844;
+  --label: #e3e5e9;
+  --error: #ffaaa5;
+  --status-bg: #182219;
+  --status-error-bg: #34202a;
+  --inset: #101216;
+  --neutral: #818592;
+  --chart-grid: #ffffff06;
+  --chart-bg: #121418;
+  --chart-amount: #cbd0d9;
+  --chart-muted: #a1a5af;
+  --chart-selected: #282d20;
+  --row-stripe: #ffffff03;
+  --row-hover: #272b32;
+  --manual-bg: #35401c;
+  --manual-border: #788a2d;
+  --selection-border: #647c24;
+}
+[data-theme="light"] {
+  color-scheme: light;
+  --background: #eeeae1;
+  --panel: #fffdf7;
+  --panel-raised: #f1eee6;
+  --ink: #242329;
+  --muted: #565967;
+  --line: #d4d1c5;
+  --lime: #476508;
+  --pink: #ca286f;
+  --pink-text: #a31c58;
+  --glow-green: #cbe28f88;
+  --glow-pink: #edb0c538;
+  --masthead-border: #aaa994;
+  --masthead-stripe: #e5e0ce80;
+  --masthead-dot: #504d3d20;
+  --tagline: #42424b;
+  --control-border: #94938b;
+  --placeholder: #656672;
+  --control-hover: #e6edce;
+  --label: #363641;
+  --error: #a22b30;
+  --status-bg: #e8f0d5;
+  --status-error-bg: #fae3e7;
+  --inset: #f7f4eb;
+  --neutral: #747985;
+  --chart-grid: #17191e0b;
+  --chart-bg: #faf7ee;
+  --chart-amount: #434652;
+  --chart-muted: #626773;
+  --chart-selected: #e4eccb;
+  --row-stripe: #292b3210;
+  --row-hover: #e9ecdb;
+  --manual-bg: #e1eaca;
+  --manual-border: #899c4b;
+  --selection-border: #8b9b5c;
 }
 * { box-sizing: border-box }
 body {
   margin: 0;
   color: var(--ink);
   background:
-    radial-gradient(ellipse at 5% 0, #272d1b50, transparent 40rem),
-    radial-gradient(ellipse at 100% 25%, #44203630, transparent 36rem),
+    radial-gradient(ellipse at 5% 0, var(--glow-green), transparent 40rem),
+    radial-gradient(ellipse at 100% 25%, var(--glow-pink), transparent 36rem),
     var(--background);
 }
 main { max-width: 1260px; margin: auto; padding: 32px 28px 64px }
@@ -59,7 +124,7 @@ header {
   gap: 24px;
   padding: 24px 28px 20px;
   margin-bottom: 22px;
-  border: 1px solid #4b4f4b;
+  border: 1px solid var(--masthead-border);
   border-top: 5px solid var(--lime);
   border-radius: 4px;
   background: var(--panel);
@@ -71,8 +136,8 @@ header::before {
   position: absolute;
   inset: 0 0 0 48%;
   background:
-    linear-gradient(115deg, transparent 65%, #191b2360 66% 77%, transparent 78%),
-    radial-gradient(circle, #b4b7c11b 1px, transparent 1.4px);
+    linear-gradient(115deg, transparent 65%, var(--masthead-stripe) 66% 77%, transparent 78%),
+    radial-gradient(circle, var(--masthead-dot) 1px, transparent 1.4px);
   background-size: auto, 10px 10px;
   mask-image: linear-gradient(to right, transparent, #000 30%);
   pointer-events: none;
@@ -80,8 +145,14 @@ header::before {
 .brand { display: flex; align-items: center; gap: clamp(16px, 2.8vw, 34px); min-width: 0 }
 .brand img { width: clamp(88px, 12vw, 146px); height: auto; flex-shrink: 0; transform: rotate(-6deg); filter: drop-shadow(4px 5px 0 #0008) }
 .brand-copy { min-width: 0 }
-.brand p { max-width: 690px; margin-top: 8px; font-size: clamp(.93rem, 1.5vw, 1.04rem); color: #d6d6d1 }
+.brand p { max-width: 690px; margin-top: 8px; font-size: clamp(.93rem, 1.5vw, 1.04rem); color: var(--tagline) }
 header > .actions { padding-top: 17px; border-top: 1px solid var(--line); gap: 10px }
+.header-tools { margin-left: auto; gap: 6px 10px }
+.header-tools a { color: var(--ink); text-underline-offset: 4px; font-size: .85rem; font-weight: 750; padding: 7px 3px; white-space: nowrap }
+.header-tools a:hover { color: var(--lime) }
+.header-tools label { display: flex; align-items: center; gap: 6px; white-space: nowrap }
+.header-tools select { width: auto; min-height: 36px; padding: 5px 9px; font-weight: 700; font-size: .85rem }
+
 .row, .chart-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap }
 section, details {
   padding: 20px;
@@ -98,40 +169,40 @@ summary::marker { color: var(--lime) }
 button, select, input, .file-button {
   font: inherit;
   color: var(--ink);
-  border: 1px solid #555963;
+  border: 1px solid var(--control-border);
   background: var(--panel-raised);
   border-radius: 4px;
   min-height: 42px;
   padding: 8px 13px;
 }
-input::placeholder { color: #a3a6b0; opacity: 1 }
+input::placeholder { color: var(--placeholder); opacity: 1 }
 button, .file-button { cursor: pointer; font-weight: 750; transition: background-color .12s, border-color .12s, color .12s }
-button:hover, .file-button:hover { background: #343844; border-color: var(--lime); color: var(--lime) }
+button:hover, .file-button:hover { background: var(--control-hover); border-color: var(--lime); color: var(--lime) }
 button:disabled { opacity: .48; cursor: default }
 :focus-visible { outline: 3px solid var(--pink); outline-offset: 3px }
 .primary {
-  background: var(--lime);
-  border-color: var(--lime);
+  background: var(--lime-fill);
+  border-color: var(--lime-fill);
   color: #111508;
   box-shadow: 3px 3px 0 #879f15;
 }
-.primary:hover { background: #edff93; color: #111508; border-color: #edff93 }
+.primary:hover { background: var(--lime-hover); color: #111508; border-color: var(--lime-hover) }
 .text-button { border: 1px solid transparent; background: transparent; color: var(--lime) }
 .text-button:hover { border-color: var(--line); background: var(--panel-raised) }
 .actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap }
 .fields { display: grid; grid-template-columns: repeat(auto-fit,minmax(155px,1fr)); gap: 12px; align-items: end }
-label { display: grid; gap: 5px; font-weight: 700; font-size: .84rem; min-width: 0; color: #e3e5e9 }
+label { display: grid; gap: 5px; font-weight: 700; font-size: .84rem; min-width: 0; color: var(--label) }
 label input, label select { width: 100%; min-width: 0 }
 .status { margin-top: 10px; overflow-wrap: anywhere }
-.error { color: #ffaaa5 }
+.error { color: var(--error) }
 #saveActions { margin-top: 12px }
-#projectStatus { border-left: 3px solid var(--lime); background: #182219; padding: 9px 12px }
-#projectStatus.error { border-color: var(--pink); background: #34202a }
+#projectStatus { border-left: 3px solid var(--lime); background: var(--status-bg); padding: 9px 12px }
+#projectStatus.error { border-color: var(--pink); background: var(--status-error-bg) }
 .chart-head { align-items: flex-start }
 .chart-head small { display: block; margin-top: 4px }
 .chart-head h2 { color: var(--ink) }
 .cash-totals { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 7px; flex: 1 1 570px; max-width: 650px }
-.cash-totals span { display: grid; gap: 4px; min-width: 0; padding: 10px 12px 12px; background: #101216; border: 1px solid var(--line); border-top: 3px solid #818592 }
+.cash-totals span { display: grid; gap: 4px; min-width: 0; padding: 10px 12px 12px; background: var(--inset); border: 1px solid var(--line); border-top: 3px solid var(--neutral) }
 .cash-totals span:first-child { border-top-color: var(--lime) }
 .cash-totals span:nth-child(2) { border-top-color: var(--pink) }
 .cash-totals small { font-size: .72rem; text-transform: uppercase; letter-spacing: .09em; font-weight: 750; margin: 0 }
@@ -143,10 +214,10 @@ label input, label select { width: 100%; min-width: 0 }
 #cashIn { color: var(--lime) }
 #cashOut { color: var(--pink-text) }
 #cashNet[data-negative="true"] { color: var(--pink-text) }
-#viewControls { padding: 3px; background: #101216; border: 1px solid var(--line); border-radius: 5px; width: max-content; max-width: 100%; gap: 4px }
+#viewControls { padding: 3px; background: var(--inset); border: 1px solid var(--line); border-radius: 5px; width: max-content; max-width: 100%; gap: 4px }
 #viewControls button { border-color: transparent; background: transparent; color: var(--muted); min-height: 36px; padding: 6px 12px }
-#viewControls button:hover { color: var(--ink); border-color: #555963 }
-#viewControls button[aria-pressed="true"] { background: var(--lime); border-color: var(--lime); color: #111508 }
+#viewControls button:hover { color: var(--ink); border-color: var(--control-border) }
+#viewControls button[aria-pressed="true"] { background: var(--lime-fill); border-color: var(--lime-fill); color: #111508 }
 .amount-in { color: var(--lime); font-weight: 750 }
 #total { font: 800 2rem/1.2 system-ui,sans-serif; color: var(--lime); font-variant-numeric: tabular-nums }
 .flow-labels { display: flex; justify-content: space-between; margin-top: 22px; font-weight: 800 }
@@ -160,17 +231,17 @@ label input, label select { width: 100%; min-width: 0 }
   min-height: 70px;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
-  background: repeating-linear-gradient(0deg, transparent 0 29px, #ffffff06 29px 30px), #121418;
+  background: repeating-linear-gradient(0deg, transparent 0 29px, var(--chart-grid) 29px 30px), var(--chart-bg);
 }
 canvas { position: absolute; inset: 0; width: 100%; height: 100% }
 .chart-label { position: absolute; text-align: left; display: grid; align-content: center; padding: 3px 7px; border: 1px solid transparent; min-height: 34px; background: transparent; max-width: 42%; line-height: 1.2 }
 .chart-label:hover { border-color: var(--line); background: var(--panel-raised) }
 .chart-label strong { max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: .88rem; font-weight: 800; color: var(--ink) }
-.chart-label small { font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; color: #cbd0d9 }
+.chart-label small { font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--chart-amount) }
 .chart-label.inlet, .chart-label.source { text-align: right; justify-items: end }
 .chart-label.source { left: 0; width: 29%; padding-right: 4px }
-.chart-label.difference strong, .chart-label.difference small { color: #a1a5af }
-.chart-label[aria-pressed="true"] { border-color: var(--lime); background: #282d20 }
+.chart-label.difference strong, .chart-label.difference small { color: var(--chart-muted) }
+.chart-label[aria-pressed="true"] { border-color: var(--lime); background: var(--chart-selected) }
 #empty { padding: 38px 0; text-align: center; font-weight: 650 }
 .rule-list { padding: 0; list-style: none }
 .rule-list li { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; padding: 9px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere }
@@ -178,8 +249,8 @@ canvas { position: absolute; inset: 0; width: 100%; height: 100% }
 .table-scroll { overflow: auto; margin-block: 14px; border: 1px solid var(--line); border-radius: 4px }
 table { width: 100%; border-collapse: collapse; text-align: left; font-size: .9rem }
 thead { background: var(--panel-raised) }
-tbody tr:nth-child(even) { background: #ffffff03 }
-tbody tr:hover { background: #272b32 }
+tbody tr:nth-child(even) { background: var(--row-stripe) }
+tbody tr:hover { background: var(--row-hover) }
 .sort-button { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 3px 5px; white-space: nowrap; color: var(--ink); font-size: .8rem; text-transform: uppercase; letter-spacing: .045em }
 .sort-indicator { color: var(--muted); min-width: 1em; text-align: center }
 th[aria-sort] .sort-button, th[aria-sort] .sort-indicator { color: var(--lime) }
@@ -189,8 +260,8 @@ td:first-child { white-space: nowrap }
 .select-cell { width: 42px; text-align: center }
 .select-cell input { appearance: auto; accent-color: var(--lime); width: 16px; height: 16px; min-height: 0; margin: 0; vertical-align: middle; cursor: pointer }
 .category-button { padding: 2px 6px; min-height: 28px; font-size: inherit; text-align: left; text-decoration: underline dotted; text-underline-offset: 3px }
-.category-button[data-manual] { background: #35401c; border-color: #788a2d; color: var(--lime) }
-#categoryEdit { margin-top: 12px; padding: 12px; background: #101216; border: 1px solid #647c24; border-left: 3px solid var(--lime); border-radius: 4px }
+.category-button[data-manual] { background: var(--manual-bg); border-color: var(--manual-border); color: var(--lime) }
+#categoryEdit { margin-top: 12px; padding: 12px; background: var(--inset); border: 1px solid var(--selection-border); border-left: 3px solid var(--lime); border-radius: 4px }
 #categoryEdit label { min-width: min(220px,100%) }
 #categoryEdit .actions { align-items: end }
 #categorySelectionCount { display: block; margin-bottom: 6px; color: var(--lime) }
@@ -201,6 +272,7 @@ td:first-child { white-space: nowrap }
 @media (max-width: 760px) {
   main { padding: 20px 14px 48px }
   header { padding: 18px; gap: 16px }
+  .header-tools { margin-left: 0; flex-basis: 100%; }
   #spending { padding: 16px }
   .cash-totals { flex: 1 1 100%; max-width: none }
 }
@@ -238,6 +310,11 @@ td:first-child { white-space: nowrap }
     <button type="button" id="demo">Run the demo</button>
     <input type="file" accept=".csv,.tsv,.txt,text/csv" id="csvFile" aria-label="Bank CSV" hidden>
     <input type="file" accept=".json,application/json" id="projectFile" aria-label="WhereDaFuq project" hidden>
+    <nav class="actions header-tools" aria-label="Project links and appearance">
+      <a href="https://github.com/evlPanda/WhereDaFuq" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      <a id="offlineCopy" href="index.html" download="WhereDaFuq.html">Get offline copy ↓</a>
+      <label>Theme <select id="themeChoice"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+    </nav>
   </div>
 </header>
 <details id="mapping" hidden>
@@ -386,12 +463,14 @@ const SAMPLE_RULES = [
   ['CARD REPAYMENT','','','exclude']
 ].map(([pattern, category, merchant, action = 'group']) => ({ pattern, category, merchant, action }));
 const STORAGE = 'sankey-budget.rules.v1';
+const THEME_STORAGE = 'wheredafuq.theme.v1';
 const OVERRIDE_STORAGE = 'sankey-budget.categories.v1';
 const PROJECT_FORMAT = 'sankey-budget-project';
 const COLUMN_FIELDS = ['desc','amount','credit','date','category'];
 const MAPPING_FIELDS = [...COLUMN_FIELDS,'dateOrder','direction'];
 const UNCATEGORISED = 'Uncategorised';
 const COLORS = ['#d5ff3f','#ff4e98','#57d9ff','#aa91ff','#ff975a','#45e7b5','#f6d55f','#769dff'];
+const LIGHT_COLORS = ['#6f970b','#c52772','#0e81a6','#8250bd','#ca601a','#13876c','#ac8109','#406ac8'];
 const currency = new Intl.NumberFormat('en-AU',{style:'currency',currency:'AUD'});
 const money = cents => currency.format(cents / 100);
 const normalize = value => value.normalize('NFKC').trim().replace(/\s+/g,' ').toLocaleLowerCase('en-AU');
@@ -1009,6 +1088,9 @@ function drawChart() {
   canvas.width = Math.round(width * dpr);
   canvas.height = Math.round(height * dpr);
   const ctx = canvas.getContext('2d');
+  const light = document.documentElement.dataset.theme === 'light';
+  const colors = light ? LIGHT_COLORS : COLORS;
+  const neutral = light ? '#747985' : '#818592';
   ctx.setTransform(dpr,0,0,dpr,0,0);
   const leftX = width * .32, middleX = width * .49, rightX = width * .65;
   const trunkTop = (height - flowHeight) / 2;
@@ -1029,7 +1111,7 @@ function drawChart() {
       const bend = (endX - startX) / 2;
       const outgoingColor = direction === 'out' || (!overview && view === 'out');
       const colorIndex = index + (outgoingColor ? 1 : 0);
-      const color = group.difference || group.id === null ? '#818592' : COLORS[colorIndex % COLORS.length];
+      const color = group.difference || group.id === null ? neutral : colors[colorIndex % colors.length];
       const path = new Path2D();
       path.moveTo(startX,startY);
       path.bezierCurveTo(startX + bend,startY,endX - bend,endY,endX,endY);
@@ -1037,7 +1119,7 @@ function drawChart() {
       path.bezierCurveTo(endX - bend,endY + size,startX + bend,startY + size,startX,startY + size);
       path.closePath();
       ctx.fillStyle = color;
-      ctx.globalAlpha = group.difference ? .28 : (!activeBucket || activeBucket.id === group.id ? .64 : .19);
+      ctx.globalAlpha = group.difference ? .35 : (!activeBucket || activeBucket.id === group.id ? (light ? .78 : .64) : .19);
       ctx.fill(path);
       ctx.globalAlpha = 1;
       ctx.fillRect(upstream ? nodeX - 6 : nodeX, rowY + (size - Math.max(size,2)) / 2, 6, Math.max(size,2));
@@ -1063,7 +1145,7 @@ function drawChart() {
     });
   }
 
-  ctx.fillStyle = '#e5f6cf';
+  ctx.fillStyle = light ? '#3f5713' : '#e5f6cf';
   ctx.fillRect((overview ? middleX : leftX) - 3,trunkTop,6,flowHeight);
   if (overview) {
     drawColumn(chart.incoming,'in');
@@ -1740,6 +1822,29 @@ $('rulesFile').addEventListener('change',async () => {
     changeRules();
   } catch (error) { $('ruleStatus').textContent = 'Those rules didn’t make it in. ' + error.message; }
 });
+function applyTheme(value) {
+  const theme = value === 'light' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = theme;
+  $('themeChoice').value = theme;
+  drawChart();
+}
+
+let initialTheme = 'dark';
+try { initialTheme = localStorage.getItem(THEME_STORAGE) || 'dark'; } catch {}
+applyTheme(initialTheme);
+$('themeChoice').addEventListener('change',() => {
+  applyTheme($('themeChoice').value);
+  try { localStorage.setItem(THEME_STORAGE,$('themeChoice').value); } catch {}
+});
+
+// When the app is already running from a downloaded file, point to that file.
+if (location.protocol === 'file:') {
+  const offline = new URL(location.href);
+  offline.hash = '';
+  offline.search = '';
+  $('offlineCopy').href = offline.href;
+}
+
 new ResizeObserver(entries => {
   const width = entries[0].contentRect.width;
   if (width && width !== $('chart').lastWidth) {
