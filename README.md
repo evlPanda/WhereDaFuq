@@ -1,5 +1,7 @@
 # WhereDaFuq
 
+<img src="assets/logo.png" alt="WhereDaFuq neon dollar-sign logo" width="150">
+
 > Where da fuq did my money go?\
 > Pay comes in, then the rent says hello.\
 > Bills roll deep, little coffees stack high,\
@@ -7,7 +9,11 @@
 
 **WhereDaFuq** is a free, local budget visualiser for the day your bank balance starts looking like a crime scene. Drop in your bank CSV, organise the chaos, and follow the money through an interactive Sankey diagram.
 
-Your records stay on your own machine. No subscriptions, no cloud account, just you and the cold hard numbers.
+Payday hits. Bills pull up. Where da fuq did it go? Your CSV stays local. Your money, your business.
+
+Dressed in midnight black, acid lime and hot pink, with a graffiti cash-flow logo. Your data gets the same respect as your drip.
+
+![WhereDaFuq cash-flow dashboard with sample data](assets/preview.png)
 
 ## Drop the beat
 
@@ -42,6 +48,6 @@ Keep your real bank files, saved projects and private rule exports out of Git. T
 
 ## Under the hood
 
-One HTML file with embedded JavaScript and CSS. Canvas draws the Sankey and everything runs in the browser. The app uses AUD and supports common bank CSV layouts, including separate debit and credit columns.
+One HTML file with embedded JavaScript, CSS and the logo. Open it straight from disk and it comes fully dressed. Canvas draws the Sankey and everything runs in the browser. The app uses AUD and supports common bank CSV layouts, including separate debit and credit columns.
 
 Give your money a map. Find out where da fuq it went.
