@@ -17,7 +17,9 @@ Dressed in midnight black, acid lime and hot pink, with a graffiti cash-flow log
 
 ## Drop the beat
 
-1. Download this repo and open `index.html` in your browser. That's the whole install.
+**[Get straight into WhereDaFuq](https://evlpanda.github.io/WhereDaFuq/)** — live on GitHub Pages.
+
+1. Open the live app or download this repo and open `index.html` in your browser. That's the whole install.
 2. Hit **Run the demo** for a warm-up, or **Drop a bank CSV** to bring your own receipts.
 3. Check the CSV columns. Pick the date, description and amount fields, or separate debit and credit columns.
 4. Watch the cash flow. Click any category to see its merchants and transactions.
@@ -43,6 +45,8 @@ When you add another CSV, keep the same account name for statements from the sam
 **Save project** writes your original CSVs, account mappings, grouping rules and manual category edits into a local JSON file. **Open saved project** brings your whole setup back. In supported browsers, choose your project folder on the first save and the browser remembers that location.
 
 **Export categorised CSV** gives you the results for Excel, Numbers or whatever spreadsheet you're rolling with. It includes credits, debits, categories, merchants, exclusions and accounts.
+
+GitHub Pages serves the app. Your CSVs are read and processed in your browser, your rules and category edits stay in local browser storage, and your saved projects and exports go to files on your device. The app has no server-side transaction storage or analytics. Download `index.html` for fully offline use.
 
 Keep your real bank files, saved projects and private rule exports out of Git. The repo includes ignore patterns for those files.
 
