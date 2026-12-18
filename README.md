@@ -12,7 +12,7 @@ Your records stay on your own machine. No subscriptions, no cloud account, just 
 ## Drop the beat
 
 1. Download this repo and open `index.html` in your browser. That's the whole install.
-2. Hit **Try sample data** for a warm-up, or **Open bank CSV** to bring your own receipts.
+2. Hit **Run the demo** for a warm-up, or **Drop a bank CSV** to bring your own receipts.
 3. Check the CSV columns. Pick the date, description and amount fields, or separate debit and credit columns.
 4. Watch the cash flow. Click any category to see its merchants and transactions.
 5. Sort, search and recategorise until every dollar knows where it belongs.
@@ -24,7 +24,7 @@ Your records stay on your own machine. No subscriptions, no cloud account, just 
 | Cash flow | Shows money coming in, money going out and the difference. |
 | Grouping rules | Match descriptions like `WOOLWORTHS \| COLES` and send them both to Groceries. |
 | Transaction edits | Change one category or tick a whole crew of transactions and move them together. |
-| Add CSV | Bring in another statement. Review overlapping transactions before adding the new ones. |
+| Bring another CSV | Bring in another statement. Review overlapping transactions before adding the new ones. |
 | Date filters | Pick your period and see what went down. |
 | Sortable table | Click Date, Description, Category or Amount to change the order. |
 

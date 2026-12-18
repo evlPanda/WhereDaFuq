@@ -86,13 +86,13 @@ td:first-child { white-space: nowrap }
 <body>
 <main>
 <header>
-  <div><h1>WhereDaFuq</h1><p>See where your money comes from and goes. Your CSV stays on this computer.</p></div>
+  <div><h1>WhereDaFuq</h1><p>Payday hits. Bills pull up. Where da fuq did it go? Your CSV stays local. Your money, your business.</p></div>
   <div class="actions">
-    <button type="button" class="primary" id="openCsv">Open bank CSV</button>
-    <button type="button" id="appendCsv" hidden>Add CSV</button>
+    <button type="button" class="primary" id="openCsv">Drop a bank CSV</button>
+    <button type="button" id="appendCsv" hidden>Bring another CSV</button>
     <input type="file" accept=".csv,.tsv,.txt,text/csv" id="appendFile" aria-label="Additional bank CSV" hidden>
     <button type="button" id="openProject">Open saved project</button>
-    <button type="button" id="demo">Try sample data</button>
+    <button type="button" id="demo">Run the demo</button>
     <input type="file" accept=".csv,.tsv,.txt,text/csv" id="csvFile" aria-label="Bank CSV" hidden>
     <input type="file" accept=".json,application/json" id="projectFile" aria-label="WhereDaFuq project" hidden>
   </div>
@@ -103,8 +103,8 @@ td:first-child { white-space: nowrap }
     <label id="sourceField">File <select id="sourceSelect"></select></label>
     <label>Account <input id="sourceAccount" list="accountNames" placeholder="Main account"><datalist id="accountNames"></datalist></label>
   </div>
-  <p>For a signed amount, choose which sign means money out. If your CSV has separate Debit and Credit columns, choose separate columns and map both.</p>
-  <label style="display:flex;align-items:center"><input type="checkbox" id="hasHeaders" style="width:auto;min-height:0"> First row contains column headings</label>
+  <p>Get your columns straight. Tell us which sign means cash out, or hook up the separate Debit and Credit columns if that’s how your bank rolls.</p>
+  <label style="display:flex;align-items:center"><input type="checkbox" id="hasHeaders" style="width:auto;min-height:0"> First row has column names</label>
   <div class="fields">
     <label>Description <select id="desc"></select></label>
     <label><span id="amountLabel">Amount</span> <select id="amount"></select></label>
@@ -116,9 +116,9 @@ td:first-child { white-space: nowrap }
   </div>
   <div id="appendActions" hidden>
     <p id="appendPreview" role="status"></p>
-    <small>Use the same account name for overlapping statements. Choose a different name for another account.</small>
+    <small>Same account? Same name. Different account? Give it its own name. That’s how we spot doubles without mixing up your money.</small>
     <div class="actions" style="margin-top:8px">
-      <button type="button" class="primary" id="confirmAppend">Add transactions</button>
+      <button type="button" class="primary" id="confirmAppend">Add the new transactions</button>
       <button type="button" id="cancelAppend">Cancel</button>
     </div>
   </div>
@@ -127,7 +127,7 @@ td:first-child { white-space: nowrap }
 <div class="actions" id="saveActions" hidden>
   <button type="button" id="saveProject">Save project</button>
   <button type="button" id="exportCsv">Export categorised CSV</button>
-  <small>Saved files contain your transaction data.</small>
+  <small>Keep these files close. Your transaction data’s inside.</small>
 </div>
 <p class="status" id="projectStatus" role="status" hidden></p>
 <section id="spending">
@@ -150,15 +150,15 @@ td:first-child { white-space: nowrap }
     <label>To <input type="date" id="to"></label>
     <label>Show up to <select id="limit"><option>8</option><option selected>12</option><option>20</option><option value="all">All</option></select></label>
   </div>
-  <p id="empty">Open a CSV or try the sample to see a spending breakdown.</p>
+  <p id="empty">Drop a bank CSV or run the demo and follow the damn money.</p>
   <p id="dateNotice" class="status" role="status" hidden></p>
-  <div class="flow-labels" id="flowLabels" hidden><small>Where it came from</small><small>Where it went</small></div>
+  <div class="flow-labels" id="flowLabels" hidden><small>Cash came from here</small><small>Cash dipped over here</small></div>
   <div id="chart" hidden><canvas id="flows" aria-hidden="true"></canvas><div id="labels" aria-label="Cash flow breakdown"></div></div>
   <p id="breakdown" class="status" hidden></p>
 </section>
 <details id="ruleAnchor">
   <summary>Grouping rules <span id="ruleCount"></span></summary>
-  <p>Match recurring descriptions in bulk. Use <strong>|</strong> between alternative matches, such as <strong>WOOLWORTHS | COLES</strong>. The first matching rule wins.</p>
+  <p>Same hustle, same bucket. Match repeat transactions in one hit. Put <strong>|</strong> between alternatives, like <strong>WOOLWORTHS | COLES</strong>. First rule that matches calls the shots.</p>
   <form id="ruleForm">
     <div class="fields">
       <label>Description contains <input id="pattern" required placeholder="e.g. WOOLWORTHS | COLES"></label>
@@ -180,10 +180,10 @@ td:first-child { white-space: nowrap }
 </details>
 <section id="transactionPanel" hidden>
   <div class="row">
-    <div><h2 id="transactionTitle">Transactions</h2><small id="transactionCount"></small></div>
+    <div><h2 id="transactionTitle">The receipts</h2><small id="transactionCount"></small></div>
     <div class="actions">
-      <input id="search" type="search" placeholder="Find a description" aria-label="Find a description">
-      <button type="button" id="ruleFromSearch">Make rule from search</button>
+      <input id="search" type="search" placeholder="Find those receipts" aria-label="Find a description">
+      <button type="button" id="ruleFromSearch">Turn search into a rule</button>
     </div>
   </div>
   <form id="categoryEdit" hidden>
@@ -191,7 +191,7 @@ td:first-child { white-space: nowrap }
     <div class="actions">
       <label>Category for selected transactions <input id="manualCategory" list="categories" required></label>
       <button type="submit" class="primary">Apply category</button>
-      <button type="button" id="restoreCategory">Use rule or CSV category</button>
+      <button type="button" id="restoreCategory">Back to rule or CSV category</button>
       <button type="button" class="text-button" id="clearTransactions">Clear selection</button>
     </div>
   </form>
@@ -208,7 +208,7 @@ td:first-child { white-space: nowrap }
       <tbody id="transactions"></tbody>
     </table>
   </div>
-  <button type="button" id="more" hidden>Show more</button>
+  <button type="button" id="more" hidden>More receipts</button>
 </section>
 </main>
 <script>
@@ -322,7 +322,7 @@ function parseDelimited(text, separator) {
       if (ch === '\r' && text[i + 1] === '\n') i++;
     } else value += ch;
   }
-  if (quoted) throw new Error('An opening quote in the CSV has no matching closing quote.');
+  if (quoted) throw new Error('Hold up. A quote in the CSV never closes. Check the file.');
   record.push(value.trim());
   if (record.some(Boolean)) rows.push(record);
   return rows;
@@ -344,9 +344,9 @@ function readCsv(text, hasHeaders) {
   });
   attempts.sort((a,b) => b.consistency - a.consistency || b.width - a.width);
   const rows = attempts[0]?.rows;
-  if (!rows) throw new Error('Use a CSV with at least two columns and one transaction row.');
+  if (!rows) throw new Error('We need at least two columns and one transaction row. Bring a CSV with some receipts.');
   const headings = hasHeaders ?? !rows[0].some(value => parseDate(value,'dmy') || parseDate(value,'mdy'));
-  if (headings && rows.length < 2) throw new Error('There are column headings but no transaction rows.');
+  if (headings && rows.length < 2) throw new Error('Got column names, but where are the transactions?');
   return headings
     ? { headers: rows[0], rows: rows.slice(1), headings }
     : { headers: rows[0].map((_, i) => 'Column ' + (i + 1)), rows, headings };
@@ -476,7 +476,7 @@ function makeSource(csv,name,headings,index,account = DEFAULT_ACCOUNT,mapping) {
     direction: split ? 'debit' : 'negative',
     dateOrder: inferDateOrder(imported.rows,date,date === namedDate && date >= 0)
   };
-  if (mapping && !validMapping(mapping,headers.length)) throw new Error('Invalid CSV column settings in ' + name + '.');
+  if (mapping && !validMapping(mapping,headers.length)) throw new Error('The CSV columns are looking off in ' + name + '.');
   return { ...imported, name, csv, account, index, mapping: mapping || suggested,
     keys: transactionKeys(imported,index),
     idColumn: guessedColumn(headers,['transactionid','transactionidentifier','transactionnumber','uniqueid'])
@@ -495,7 +495,7 @@ function displaySource() {
   $('direction').value = source.mapping.direction;
   $('dateOrder').value = source.mapping.dateOrder;
   updateAmountLabels();
-  $('mappingTitle').textContent = (pendingSource ? 'Review additional CSV · ' : 'CSV columns · ') + source.name;
+  $('mappingTitle').textContent = (pendingSource ? 'Check the new CSV · ' : 'CSV columns · ') + source.name;
   $('appendActions').hidden = !pendingSource;
   $('appendCsv').disabled = Boolean(pendingSource);
   if (pendingSource) previewAppend();
@@ -544,8 +544,8 @@ function loadData(csv,name,demo = false,headings,project) {
   $('saveActions').hidden = false;
   $('appendCsv').hidden = false;
   displaySource();
-  $('ruleStatus').textContent = demo ? 'Sample rules apply only to this sample.' :
-    isProject ? 'Rules in this project are kept with the project file.' : '';
+  $('ruleStatus').textContent = demo ? 'Just a demo. These rules stay with the sample.' :
+    isProject ? 'This project rolls with its own rules. They live in the project file.' : '';
   recalculate();
 }
 
@@ -565,8 +565,8 @@ function transactionAmounts(record, amount, credit, mode) {
 function mappingError(mapping) {
   const { amount,credit,direction } = mapping;
   return direction === 'debit'
-    ? (amount === credit ? 'Choose different debit and credit columns, or use just one.' : '')
-    : (amount === '-1' ? 'Choose the signed Amount column.' : '');
+    ? (amount === credit ? 'Debit and credit can’t share a column. Pick separate columns or use just one.' : '')
+    : (amount === '-1' ? 'Pick the Amount column so we know which way the cash flows.' : '');
 }
 
 function sourceRows(source) {
@@ -672,10 +672,10 @@ function recalculate() {
     const count = key => summaries.reduce((total,item) => total + item[key],0);
     const errors = summaries.flatMap((item,i) => item.error ? [sources[i].name + ': ' + item.error] : []);
     const parts = [sources.length + (sources.length === 1 ? ' CSV file' : ' CSV files'),numIn + ' credits',numOut + ' debits'];
-    if (count('duplicates')) parts.push(count('duplicates') + ' overlapping rows skipped');
-    if (excluded) parts.push(excluded + ' excluded by rules');
-    if (count('zero')) parts.push(count('zero') + ' zero or blank amounts');
-    if (count('invalid')) parts.push(count('invalid') + ' skipped for invalid amounts or column counts');
+    if (count('duplicates')) parts.push(count('duplicates') + ' overlapping rows caught and skipped');
+    if (excluded) parts.push(excluded + ' ruled out of the cash flow');
+    if (count('zero')) parts.push(count('zero') + ' blank or zero amounts skipped');
+    if (count('invalid')) parts.push(count('invalid') + ' skipped for dodgy amounts or column counts');
     if (unreadDates) parts.push(unreadDates + ' transactions without readable dates');
     $('importStatus').textContent = [...parts,...errors].join(' · ');
     $('importStatus').classList.toggle('error',Boolean(errors.length || count('invalid')) || transactionRows.length === 0);
@@ -688,10 +688,10 @@ function recalculate() {
 function previewAppend() {
   if (!pendingSource) return;
   const result = mergeSources([...sources,pendingSource]).summaries.at(-1);
-  const parts = [result.added + ' new rows',result.duplicates + ' overlapping rows to skip'];
-  if (result.invalid) parts.push(result.invalid + ' invalid rows');
+  const parts = [result.added + ' new rows',result.duplicates + ' duplicate or overlapping rows to skip'];
+  if (result.invalid) parts.push(result.invalid + ' dodgy rows');
   if (result.zero) parts.push(result.zero + ' blank or zero rows');
-  if (result.unread) parts.push(result.unread + ' rows without readable dates; only exact rows or transaction IDs can match');
+  if (result.unread) parts.push(result.unread + ' rows with dates we can’t read. Only exact rows or transaction IDs can match');
   $('appendPreview').textContent = result.error || parts.join(' · ');
   $('confirmAppend').disabled = Boolean(result.error) || !result.added;
   return result;
@@ -720,7 +720,7 @@ function finishAppend() {
   resetSelection();
   displaySource();
   recalculate();
-  projectMessage(result.added + ' new rows added; ' + result.duplicates + ' overlaps skipped. Save project to keep the combined data.');
+  projectMessage(result.added + ' new rows in the bag. ' + result.duplicates + ' overlaps dodged. Hit Save project to keep the whole crew together.');
 }
 
 function groupRows(rows, key) {
@@ -767,11 +767,11 @@ function renderDateNotice(rows, dateFilter, matches) {
   const messages = [];
   if (!matches && earliest) {
     const display = key => key.split('-').reverse().join('/');
-    messages.push('Dated transactions in this view run from ' + display(earliest) + ' to ' + display(latest) + '.');
+    messages.push('These receipts run from ' + display(earliest) + ' to ' + display(latest) + '.');
   }
   if (unread) {
     messages.push(unread + (unread === 1 ? ' transaction has' : ' transactions have') +
-      ' a blank or unreadable date. Check Date and Date order under CSV columns.');
+      ' a blank or unreadable date. Check Date and Date order under CSV columns to get those receipts straight.');
   }
   notice.textContent = messages.join(' ');
   notice.hidden = !messages.length;
@@ -808,7 +808,7 @@ function render() {
   $('chart').hidden = scope.length === 0;
   $('flowLabels').hidden = !overview || !scope.length;
   $('empty').hidden = scope.length > 0;
-  $('empty').textContent = !data ? 'Open a CSV or try the sample to see your cash flow.' : from && to && from > to ? 'The end date must be on or after the start date.' : 'No transactions match the current view.';
+  $('empty').textContent = !data ? 'Drop a bank CSV or run the demo and follow the damn money.' : from && to && from > to ? 'Hold up. Your end date comes before your start date.' : 'Ain’t a single transaction in this view. Try another date range or category.';
   renderDateNotice(available,dateFilter,inRange.length);
   $('breakdown').hidden = !bucket?.members;
   $('breakdown').textContent = bucket?.members?.map(group => group.name + ' ' + money(group.cents)).join(' · ') || '';
@@ -820,15 +820,15 @@ function render() {
     $('cashNet').textContent = signedMoney(inCents - outCents);
     const incoming = bucketGroups(groupRows(scope.filter(row => row.flow === 'in'),'category'));
     const outgoing = bucketGroups(groupRows(scope.filter(row => row.flow === 'out'),'category'));
-    if (outCents > inCents) incoming.push({ name:'Spending above inflows', cents:outCents - inCents, difference:true });
-    if (inCents > outCents) outgoing.push({ name:'Inflows above spending', cents:inCents - outCents, difference:true });
+    if (outCents > inCents) incoming.push({ name:'Cash shortfall', cents:outCents - inCents, difference:true });
+    if (inCents > outCents) outgoing.push({ name:'Cash left over', cents:inCents - outCents, difference:true });
     chart = { incoming, outgoing, total: Math.max(inCents,outCents) };
   } else {
     chart = { groups, total: sum(scope), source: category?.name || title };
   }
   drawChart();
   const transactionScope = bucket?.name || category?.name;
-  $('transactionTitle').textContent = transactionScope ? 'Transactions · ' + transactionScope : 'Transactions';
+  $('transactionTitle').textContent = transactionScope ? 'The receipts · ' + transactionScope : 'The receipts';
   renderTransactions();
 }
 
@@ -999,17 +999,17 @@ function applyManualCategory(category) {
   let storageNote = '';
   if (isProject && changed.length) {
     markProjectChanged();
-    storageNote = ' Use Save project to keep these changes.';
-  } else if (isDemo) storageNote = ' Sample changes apply only to this sample.';
+    storageNote = ' Hit Save project to keep those moves.';
+  } else if (isDemo) storageNote = ' Demo changes stay with the demo.';
   else if (changed.length) {
     try { localStorage.setItem(OVERRIDE_STORAGE,JSON.stringify([...savedCategories])); }
-    catch { storageNote = ' The browser blocked saving. Changes will last until you close or reload this page.'; }
+    catch { storageNote = ' The browser blocked the save. These moves last until you close or reload the page. Hit Save project to keep them.'; }
   }
   const count = changed.length;
   $('transactionStatus').textContent = count
     ? count + (count === 1 ? ' transaction' : ' transactions') +
-      (category ? ' categorised as ' + category + '.' : ' returned to the rule or CSV category.') + storageNote
-    : 'The selected transactions already use that category.';
+      (category ? ' moved to ' + category + '. Nice.' : ' back in the rule or CSV category.') + storageNote
+    : 'Those transactions are already riding in that category.';
   clearTransactionSelection();
   recalculate();
   $('search').focus();
@@ -1064,7 +1064,7 @@ function renderTransactions() {
     edit.type = 'button';
     edit.className = 'text-button category-button';
     edit.setAttribute('aria-label','Change category for ' + row.description + ' · ' + row.category);
-    edit.title = row.manualCategory ? 'Manually categorised · click to edit' : 'Click to change category';
+    edit.title = row.manualCategory ? 'You moved this one · click to change category' : 'Click to move to another category';
     if (row.manualCategory) edit.dataset.manual = '';
     edit.addEventListener('click',() => {
       clearTransactionSelection();
@@ -1092,7 +1092,7 @@ function validatedRules(input) {
     ['pattern','category','merchant'].every(key => typeof rule[key] === 'string') &&
     terms(rule.pattern).length &&
     (rule.action === 'exclude' || (rule.action === 'group' && rule.category.trim()))
-  )) throw new Error('Choose a rules JSON file exported by WhereDaFuq.');
+  )) throw new Error('Wrong file. Bring a rules JSON exported by WhereDaFuq.');
   return input.map(({ pattern, category, merchant, action }) => ({ pattern, category, merchant, action }));
 }
 
@@ -1104,19 +1104,19 @@ function loadSavedRules() {
 function storeRules() {
   if (isProject) {
     markProjectChanged();
-    $('ruleStatus').textContent = 'Use Save project to keep these rule changes.';
+    $('ruleStatus').textContent = 'New rules in play. Hit Save project to keep them.';
     return;
   }
   if (isDemo) {
-    $('ruleStatus').textContent = 'Sample rules apply only to this sample.';
+    $('ruleStatus').textContent = 'Just a demo. These rules stay with the sample.';
     return;
   }
   markProjectChanged();
   try {
     localStorage.setItem(STORAGE,JSON.stringify(savedRules));
-    $('ruleStatus').textContent = 'Rules saved in this browser. Export a copy to reuse them elsewhere.';
+    $('ruleStatus').textContent = 'Rules locked in on this browser. Export a copy to take them elsewhere.';
   } catch {
-    $('ruleStatus').textContent = 'This browser blocked local rule storage. Export your rules to keep a copy.';
+    $('ruleStatus').textContent = 'The browser blocked the rules save. Export your rules to keep a copy.';
   }
 }
 
@@ -1157,7 +1157,7 @@ function renderRules() {
       actionButton('↑','Move rule up ' + rule.pattern,() => moveRule(i,-1)),
       actionButton('↓','Move rule down ' + rule.pattern,() => moveRule(i,1)),
       actionButton('Remove','Remove rule ' + rule.pattern,() => {
-        if (!confirm('Remove this rule?\n' + describeRule(rule))) return;
+        if (!confirm('This rule getting the boot?\n' + describeRule(rule))) return;
         rules.splice(i,1);
         changeRules();
       })
@@ -1181,8 +1181,8 @@ function updatePreview() {
   const isGroup = $('ruleAction').value === 'group';
   $('ruleCategory').required = isGroup;
   $('ruleCategory').disabled = $('merchant').disabled = !isGroup;
-  $('pattern').setCustomValidity($('pattern').value && !matchingTerms.length ? 'Enter at least one description to match.' : '');
-  $('ruleCategory').setCustomValidity(isGroup && $('ruleCategory').value && !$('ruleCategory').value.trim() ? 'Enter a category.' : '');
+  $('pattern').setCustomValidity($('pattern').value && !matchingTerms.length ? 'Give the rule at least one description to match.' : '');
+  $('ruleCategory').setCustomValidity(isGroup && $('ruleCategory').value && !$('ruleCategory').value.trim() ? 'Give those transactions a category.' : '');
   if (!matchingTerms.length || !data) {
     $('preview').textContent = '';
     return;
@@ -1190,8 +1190,8 @@ function updatePreview() {
   const matching = transactionRows.filter(row => matchingTerms.some(term => row.normalized.includes(term)));
   const preceding = rules.slice(0,editIndex ?? rules.length).map(rule => terms(rule.pattern));
   const earlier = matching.filter(row => preceding.some(matches => matches.some(term => row.normalized.includes(term)))).length;
-  $('preview').textContent = matching.length + ' matching transactions · ' + flowSummary(matching) +
-    (earlier ? ' · ' + earlier + ' already match an earlier rule' : '');
+  $('preview').textContent = matching.length + ' transactions caught · ' + flowSummary(matching) +
+    (earlier ? ' · ' + earlier + ' already caught by an earlier rule' : '');
 }
 
 function resetRuleForm() {
@@ -1231,14 +1231,14 @@ function validMapping(mapping, width) {
 function validProject(text) {
   let project;
   try { project = JSON.parse(text); }
-  catch { throw new Error('Choose a JSON file downloaded with Save project.'); }
+  catch { throw new Error('Wrong file. Bring a WhereDaFuq JSON saved with Save project.'); }
   const validSource = item => item && typeof item.csv === 'string' && typeof item.name === 'string' &&
     typeof item.headings === 'boolean';
   const validFiles = project?.version === 1 ? validSource(project) :
     project?.version === 2 && Array.isArray(project.sources) && project.sources.length &&
       project.sources.every(item => validSource(item) && item.mapping && typeof item.account === 'string' && item.account.trim());
   if (project?.format !== PROJECT_FORMAT || !validFiles || !Array.isArray(project.categories)) {
-    throw new Error('Choose a JSON file downloaded with Save project.');
+    throw new Error('Wrong file. Bring a WhereDaFuq JSON saved with Save project.');
   }
   const safeDate = value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) && parseDate(value,'dmy') === value
     ? value : '';
@@ -1315,7 +1315,7 @@ function projectMessage(message, error = false) {
 }
 
 function mayCloseProject() {
-  return !projectDirty || confirm('Leave this project without saving your latest changes? Choose Cancel to return and save it.');
+  return !projectDirty || confirm('Bounce without saving your latest changes? Hit Cancel to go back and save them.');
 }
 
 async function fileText(file) {
@@ -1341,7 +1341,7 @@ $('csvFile').addEventListener('change',async () => {
     }
   } catch (error) {
     if (request !== fileRead) return;
-    $('importStatus').textContent = file.name + ' could not be opened. ' + error.message;
+    $('importStatus').textContent = file.name + ' didn’t open. ' + error.message;
     $('importStatus').classList.add('error');
   }
 });
@@ -1411,7 +1411,7 @@ $('projectFile').addEventListener('change',async () => {
     const project = validProject(await fileText(file));
     if (request !== fileRead) return;
     loadData(project.csv,project.name,false,project.headings,project);
-    projectMessage('Opened ' + file.name + '. Use Save project to keep further changes.');
+    projectMessage('Back in business. Opened ' + file.name + '. Hit Save project to keep your next moves.');
   } catch (error) {
     if (request === fileRead) projectMessage(error.message,true);
   }
@@ -1445,14 +1445,14 @@ async function saveCurrentProject() {
         try { await writer.abort(); } catch {}
         throw error;
       }
-      projectMessage('Saved ' + handle.name + '.');
+      projectMessage('Locked in. Saved ' + handle.name + '.');
     } else {
       downloadFile(content,'application/json',filename);
-      projectMessage('Project download started. Use Open saved project to pick up where you left off.');
+      projectMessage('Project download started. Hit Open saved project when you’re back for another round.');
     }
     if (revision === projectRevision) projectDirty = false;
   } catch (error) {
-    projectMessage('Could not save the project. ' + error.message,true);
+    projectMessage('Damn. The project didn’t save. ' + error.message,true);
   } finally {
     savingProject = false;
     $('saveProject').disabled = false;
@@ -1463,8 +1463,8 @@ $('saveProject').addEventListener('click',saveCurrentProject);
 $('exportCsv').addEventListener('click',() => {
   if (!transactionRows.length) return;
   downloadFile(categorisedCsv(),'text/csv;charset=utf-8',downloadStem() + '-categorised.csv');
-  projectMessage('CSV download started with ' + transactionRows.length.toLocaleString() +
-    ' transactions from the import. Exclusions appear in the Excluded column.');
+  projectMessage('Receipts on the move. CSV download started with ' + transactionRows.length.toLocaleString() +
+    ' transactions. The Excluded column flags the ones left out of the cash flow.');
 });
 window.addEventListener('beforeunload',event => {
   if (!projectDirty) return;
@@ -1543,7 +1543,7 @@ $('categoryEdit').addEventListener('submit',event => {
   const input = $('manualCategory');
   const entered = input.value.trim();
   if (!entered) {
-    input.setCustomValidity('Enter a category.');
+    input.setCustomValidity('Give those transactions a category.');
     input.reportValidity();
     return;
   }
@@ -1589,10 +1589,10 @@ $('rulesFile').addEventListener('change',async () => {
   try {
     const imported = validatedRules(JSON.parse(await fileText(file)));
     if (rules !== ruleList) return;
-    if (rules.length && !confirm('Replace your current grouping rules with the imported rules?')) return;
+    if (rules.length && !confirm('Swap your current grouping rules for the new crew?')) return;
     rules.splice(0,rules.length,...imported);
     changeRules();
-  } catch (error) { $('ruleStatus').textContent = 'Rules could not be imported. ' + error.message; }
+  } catch (error) { $('ruleStatus').textContent = 'Those rules didn’t make it in. ' + error.message; }
 });
 new ResizeObserver(entries => {
   const width = entries[0].contentRect.width;
