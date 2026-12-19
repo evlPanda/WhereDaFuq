@@ -1,4 +1,4 @@
-# WhereDaFuq
+# WhereDaFuq v1.0
 
 <img src="assets/logo.png" alt="WhereDaFuq neon dollar-sign logo" width="150">
 
@@ -18,6 +18,8 @@ Dressed in midnight black, acid lime and hot pink, with a graffiti cash-flow log
 ## Drop the beat
 
 **[Get straight into WhereDaFuq](https://evlpanda.github.io/WhereDaFuq/)** — live on GitHub Pages.
+
+**[Download the v1.0 offline release](https://github.com/evlPanda/WhereDaFuq/releases/download/v1.0/WhereDaFuq.html)** — one file, fully loaded.
 
 1. Open the live app, hit **Get offline copy**, or download this repo and open `index.html` in your browser. That's the whole install.
 2. Hit **Run the demo** for a warm-up, or **Drop a bank CSV** to bring your own receipts.
